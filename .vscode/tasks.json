@@ -1,0 +1,35 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "catkin: build (Debug)",
+            "type": "shell",
+            "command": "source /opt/ros/noetic/setup.bash && cd /home/moai/tr_mini && catkin_make -DCMAKE_BUILD_TYPE=Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new",
+                "focus": true
+            }
+        },
+        {
+            "label": "roslaunch: tracer_robot_base (tracer_bringup)",
+            "type": "shell",
+            "command": "source /opt/ros/noetic/setup.bash && source /home/moai/tr_mini/devel/setup.bash && roslaunch tracer_bringup tracer_robot_base.launch",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new",
+                "focus": true
+            }
+        }
+    ]
+}

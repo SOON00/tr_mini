@@ -1,0 +1,87 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ROS C++ 노드 실행 (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/devel/lib/<패키지명>/<노드실행파일>",
+            "args": [ /* 필요시 ROS remap/param 등: "__name:=my_node", "/topic:=/foo" */],
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "ROS_MASTER_URI",
+                    "value": "http://localhost:11311"
+                },
+                {
+                    "name": "ROS_PACKAGE_PATH",
+                    "value": "${workspaceFolder}/src:${env:ROS_PACKAGE_PATH}"
+                },
+                {
+                    "name": "ROS_NAMESPACE",
+                    "value": ""
+                } // 필요 시 설정
+            ],
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "preLaunchTask": "catkin: build (Debug)",
+            "setupCommands": [
+                {
+                    "description": "pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set print pretty on"
+                }
+            ]
+        },
+        {
+            "name": "실행 중인 ROS 노드에 Attach",
+            "type": "cppdbg",
+            "request": "attach",
+            "processId": "${command:pickProcess}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "gdbserver에 원격 Attach",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/devel/lib/tracer_base/tracer_base_node",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "miDebuggerServerAddress": "localhost:3000",
+            "stopAtEntry": true,
+            "setupCommands": [
+                {
+                    "description": "pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "pkgName",
+            "type": "promptString",
+            "description": "패키지명을 입력하세요 (예: my_robot_pkg)"
+        },
+        {
+            "id": "nodeName",
+            "type": "promptString",
+            "description": "노드 실행파일명을 입력하세요 (예: base_node)"
+        }
+    ]
+}

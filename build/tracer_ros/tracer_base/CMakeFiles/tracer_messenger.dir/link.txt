@@ -1,0 +1,2 @@
+/usr/bin/ar qc /home/moai/tr_mini/devel/lib/libtracer_messenger.a  CMakeFiles/tracer_messenger.dir/src/tracer_messenger.cpp.o
+/usr/bin/ranlib /home/moai/tr_mini/devel/lib/libtracer_messenger.a

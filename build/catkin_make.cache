@@ -1,0 +1,2 @@
+tracer_ros/tracer_base:tracer_ros/tracer_bringup:tracer_ros/tracer_description:tracer_ros/tracer_gazebo_sim:tracer_ros/tracer_msgs:turtlebot3/turtlebot3:turtlebot3/turtlebot3_bringup:turtlebot3/turtlebot3_description:turtlebot3/turtlebot3_example:turtlebot3/turtlebot3_navigation:turtlebot3/turtlebot3_slam:turtlebot3/turtlebot3_teleop:turtlebot3_msgs:ugv_sdk:ydlidar_ros_driver
+-DCATKIN_DEVEL_PREFIX=/home/moai/tr_mini/devel -DCMAKE_INSTALL_PREFIX=/home/moai/tr_mini/install -G Unix Makefiles
